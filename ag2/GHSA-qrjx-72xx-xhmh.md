@@ -8,7 +8,7 @@
 |:--|:--|
 | Advisory | [GHSA-qrjx-72xx-xhmh](https://github.com/ag2ai/ag2/security/advisories/GHSA-qrjx-72xx-xhmh) |
 | CVE | not assigned |
-| Severity | High (7.5) |
+| Severity | High (8.1) |
 | CVSS vector | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N` |
 | CWE | CWE-22 (Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')) |
 | Published | 2026-09-25 |

@@ -11,7 +11,7 @@
 | Severity | Medium (5.3) |
 | CVSS vector | `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N` |
 | CWE | CWE-306 (Missing Authentication for Critical Function) |
-| Published | 2026-10-02 |
+| Published | 2026-07-21 |
 
 ### Affected versions
 

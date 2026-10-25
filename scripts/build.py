@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild this repository from the public GitHub Advisory Database.
 
-Every page here mirrors an advisory that is already published, fixed, and
-credited. Nothing is written from local research notes, so nothing unpublished
+Every page here mirrors an advisory that is already published and credited. Nothing is written from local research notes, so nothing unpublished
 can leak in: if the GHSA is not live and not credited, it does not appear.
 """
 
@@ -57,8 +56,9 @@ def fetch_repo_level(s, repo, ghsa_id):
     """Only returns an advisory that is published and where USER credit is accepted."""
     r = s.get(f"{API}/repos/{repo}/security-advisories/{ghsa_id}", timeout=30)
     if r.status_code != 200:
-        print(f"skip {ghsa_id}: HTTP {r.status_code}", file=sys.stderr)
-        return None
+        # A failed fetch is not a withdrawn advisory. Skipping it would write
+        # a shorter record, so stop and leave every file as it was.
+        raise SystemExit(f"{ghsa_id}: HTTP {r.status_code}, nothing written")
     a = r.json()
     if a.get("state") != "published" or a.get("withdrawn_at"):
         print(f"skip {ghsa_id}: state={a.get('state')}", file=sys.stderr)
@@ -78,13 +78,31 @@ def fetch_repo_level(s, repo, ghsa_id):
 def fetch(s, ghsa_id):
     r = s.get(f"{API}/advisories/{ghsa_id}", timeout=30)
     if r.status_code != 200:
-        print(f"skip {ghsa_id}: HTTP {r.status_code}", file=sys.stderr)
-        return None
+        # A failed fetch is not a withdrawn advisory. Skipping it would write
+        # a shorter record, so stop and leave every file as it was.
+        raise SystemExit(f"{ghsa_id}: HTTP {r.status_code}, nothing written")
     a = r.json()
     if a.get("withdrawn_at") or not a.get("published_at"):
         print(f"skip {ghsa_id}: not published", file=sys.stderr)
         return None
+    # Every page states the maintainer's disclosure date, the same one the
+    # profile and the website show; GitHub's later review date is kept beside it.
+    a["github_published_at"] = a["published_at"]
+    a["published_at"] = maintainer_published(s, a)
     return a
+
+
+def maintainer_published(s, a):
+    """The date the maintainer published the advisory. The global database's
+    published_at is when GitHub reviewed it in, which trailed the maintainer by
+    up to three months on eight of these. Kept in step with the same function
+    in sfwani.github.io/scripts/update_advisories.py."""
+    m = re.search(r"github\.com/([^/]+/[^/#?]+)", a.get("source_code_location") or "")
+    if m:
+        r = s.get(f"{API}/repos/{m.group(1)}/security-advisories/{a['ghsa_id']}", timeout=30)
+        if r.status_code == 200 and r.json().get("published_at"):
+            return r.json()["published_at"]
+    return a.get("published_at")
 
 
 def short_package(name):
@@ -109,7 +127,7 @@ def dir_slug(name):
 # derived by hand and kept inside the band the maintainer assigned.
 # GHSA-pqxw-g93w-hj9x computes to 8.1 (S:U), the exact vector GitHub assigned
 # to CVE-2026-45675; GHSA-42mf-vpmr-gw5r (ag2, shell=True command-filter
-# bypass to arbitrary OS command execution) computes to 9.8.
+# bypass to arbitrary OS command execution) computes to 9.9.
 SELF_ASSESSED = {
     "GHSA-pqxw-g93w-hj9x": {
         "score": 8.1,
@@ -121,10 +139,12 @@ SELF_ASSESSED = {
     },
     # ag2ai/ag2, second advisory: published High with no CVSS vector. Path
     # traversal in DiskKnowledgeStore (startswith containment bypassed by a
-    # prefix-sharing sibling). Score and vector taken verbatim from the
-    # advisory's own CVSS line, inside the maintainer's High band.
+    # prefix-sharing sibling). The vector is taken verbatim from the
+    # advisory's own CVSS line. That line states 7.5, but the vector computes
+    # to 8.1 under CVSS 3.1 (exploitability 2.835 + impact 5.177, rounded up),
+    # so the score is the computed one, still inside the maintainer's High band.
     "GHSA-qrjx-72xx-xhmh": {
-        "score": 7.5,
+        "score": 8.1,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
     },
 }
@@ -240,7 +260,10 @@ def page(a):
             f"| `{pkg.get('name', 'n/a')}` | {pkg.get('ecosystem', 'n/a')} | "
             f"{v.get('vulnerable_version_range') or 'n/a'} | {v.get('first_patched_version') or 'n/a'} |"
         )
-    lines += ["", "## Details", "", (a.get("description") or "").strip(), ""]
+    # Some maintainers' text arrives with CRLF line endings; written as is, it
+    # shows as a whole-file change in every diff.
+    desc = (a.get("description") or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    lines += ["", "## Details", "", desc, ""]
 
     refs = [r for r in (a.get("references") or []) if r != a.get("html_url")]
     if refs:
@@ -252,14 +275,13 @@ def index(entries):
     lines = [
         "# Advisories",
         "",
-        "Security advisories I reported that are published, fixed, and credited in the",
+        "Security advisories I reported that are published and credited in the",
         "[GitHub Advisory Database](https://github.com/advisories?query=credit%3Asfwani).",
         "Each page carries the full root cause analysis, the vulnerable code, reproduction",
         "steps, and the fix, exactly as published in the advisory.",
         "",
         "Only published advisories appear here. Reports still in coordinated disclosure are",
-        "not listed, named, or hinted at until the maintainer ships a fix and the advisory",
-        "goes live.",
+        "not listed, named, or hinted at until the maintainer publishes the advisory.",
         "",
         "| Advisory | Project | CVSS | Class | Writeup |",
         "|:--|:--|:--|:--|:--|",

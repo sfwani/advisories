@@ -115,3 +115,9 @@ None.
 ### Timeline
 
 Reported 2026-05-16 · Triaged 2026-09-07 · Fixed 2026-09-17 (released in v0.8.0) · Published pending
+
+### Release references
+
+The patched-version metadata for this advisory points to the following release(s):
+
+- [autogpt-platform-beta-v0.8.0](https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.8.0)

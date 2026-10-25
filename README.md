@@ -1,13 +1,12 @@
 # Advisories
 
-Security advisories I reported that are published, fixed, and credited in the
+Security advisories I reported that are published and credited in the
 [GitHub Advisory Database](https://github.com/advisories?query=credit%3Asfwani).
 Each page carries the full root cause analysis, the vulnerable code, reproduction
 steps, and the fix, exactly as published in the advisory.
 
 Only published advisories appear here. Reports still in coordinated disclosure are
-not listed, named, or hinted at until the maintainer ships a fix and the advisory
-goes live.
+not listed, named, or hinted at until the maintainer publishes the advisory.
 
 | Advisory | Project | CVSS | Class | Writeup |
 |:--|:--|:--|:--|:--|
@@ -18,13 +17,13 @@ goes live.
 | [GHSA-v3vj-mch3-x6c2](https://github.com/omnigent-ai/omnigent/security/advisories/GHSA-v3vj-mch3-x6c2) | `omnigent` | 8.8 High | Resource exposure (CWE-668) | [read](omnigent/GHSA-v3vj-mch3-x6c2.md) |
 | [CVE-2026-57516](https://github.com/advisories/GHSA-hhrp-gw25-jr43) | `ray` | 8.8 High | Code injection (CWE-94) | [read](ray/CVE-2026-57516.md) |
 | [GHSA-57mf-wqwq-6g6x](https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-57mf-wqwq-6g6x) | `autogpt-platform-backend` | 8.2 High | Hard-coded crypto key (CWE-321) | [read](autogpt-platform-backend/GHSA-57mf-wqwq-6g6x.md) |
+| [GHSA-qrjx-72xx-xhmh](https://github.com/ag2ai/ag2/security/advisories/GHSA-qrjx-72xx-xhmh) | `ag2` | 8.1 High | Path traversal (CWE-22) | [read](ag2/GHSA-qrjx-72xx-xhmh.md) |
 | [CVE-2026-45675](https://github.com/advisories/GHSA-h3ww-q6xx-w7x3) | `open-webui` | 8.1 High | Privilege escalation (CWE-269) | [read](open-webui/CVE-2026-45675.md) |
 | [GHSA-pqxw-g93w-hj9x](https://github.com/advisories/GHSA-pqxw-g93w-hj9x) | `trigger.dev` | 8.1 High | Improper isolation (CWE-653) | [read](trigger.dev/GHSA-pqxw-g93w-hj9x.md) |
 | [GHSA-jc26-22qp-cgqj](https://github.com/triggerdotdev/trigger.dev/security/advisories/GHSA-jc26-22qp-cgqj) | `trigger.dev` | 7.9 High | Missing authentication (CWE-306) | [read](trigger.dev/GHSA-jc26-22qp-cgqj.md) |
 | [GHSA-3c52-v5v2-3r56](https://github.com/Budibase/budibase/security/advisories/GHSA-3c52-v5v2-3r56) | `budibase` | 7.7 High | Server side request forgery (CWE-918) | [read](budibase/GHSA-3c52-v5v2-3r56.md) |
 | [CVE-2026-56673](https://github.com/Comfy-Org/ComfyUI/security/advisories/GHSA-rvxv-29p8-pxgq) | `ComfyUI` | 7.5 High | Path traversal (CWE-22) | [read](ComfyUI/CVE-2026-56673.md) |
 | [CVE-2026-56671](https://github.com/Comfy-Org/ComfyUI/security/advisories/GHSA-pj59-g5vv-74q4) | `ComfyUI` | 7.5 High | Path traversal (CWE-22) | [read](ComfyUI/CVE-2026-56671.md) |
-| [GHSA-qrjx-72xx-xhmh](https://github.com/ag2ai/ag2/security/advisories/GHSA-qrjx-72xx-xhmh) | `ag2` | 7.5 High | Path traversal (CWE-22) | [read](ag2/GHSA-qrjx-72xx-xhmh.md) |
 | [CVE-2026-59714](https://github.com/advisories/GHSA-x2ff-v5v8-m75m) | `open-webui` | 7.1 High | Missing authorization (CWE-862) | [read](open-webui/CVE-2026-59714.md) |
 | [GHSA-w677-p6hx-85vw](https://github.com/teableio/teable/security/advisories/GHSA-w677-p6hx-85vw) | `teable` | 7.1 High | Authentication bypass (CWE-287) | [read](teable/GHSA-w677-p6hx-85vw.md) |
 | [GHSA-8p4j-2mm9-rh78](https://github.com/TracecatHQ/tracecat/security/advisories/GHSA-8p4j-2mm9-rh78) | `Tracecat` | 6.5 Medium | Server side request forgery (CWE-918) | [read](Tracecat/GHSA-8p4j-2mm9-rh78.md) |
