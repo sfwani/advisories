@@ -10,7 +10,7 @@
 | CVE | not assigned |
 | Severity | Critical (9.9) |
 | CVSS vector | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H` |
-| CWE | CWE-78 (Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')) |
+| CWE | CWE-78 (Improper Neutralization of Special Elements used in an OS Command) |
 | Published | 2026-10-03 |
 
 ### Affected versions

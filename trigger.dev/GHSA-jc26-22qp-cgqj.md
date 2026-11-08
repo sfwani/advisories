@@ -10,7 +10,7 @@
 | CVE | not assigned |
 | Severity | High (7.9) |
 | CVSS vector | `CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:L` |
-| CWE | CWE-306 (Missing Authentication for Critical Function) |
+| CWE | CWE-306 (Missing Authentication for Critical Functionality) |
 | Published | 2026-09-14 |
 
 ### Affected versions

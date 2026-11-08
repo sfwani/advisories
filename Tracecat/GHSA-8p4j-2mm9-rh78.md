@@ -10,7 +10,7 @@
 | CVE | not assigned |
 | Severity | Medium (6.5) |
 | CVSS vector | `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` |
-| CWE | CWE-918 (Server-Side Request Forgery (SSRF)) |
+| CWE | CWE-918 (Server-Side Request Forgery) |
 | Published | 2026-09-20 |
 
 ### Affected versions
