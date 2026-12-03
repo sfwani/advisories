@@ -8,8 +8,8 @@
 |:--|:--|
 | Advisory | [GHSA-jmr9-98g4-2phv](https://github.com/portainer/portainer/security/advisories/GHSA-jmr9-98g4-2phv) |
 | CVE | not assigned |
-| Severity | Critical (9.4) |
-| CVSS vector | `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H` |
+| Severity | High (8.7) |
+| CVSS vector | `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` |
 | CWE | CWE-284 (Improper Access Control) |
 | Published | 2026-10-08 |
 
