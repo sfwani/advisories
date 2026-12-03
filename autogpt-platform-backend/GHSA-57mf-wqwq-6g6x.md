@@ -7,7 +7,7 @@
 | | |
 |:--|:--|
 | Advisory | [GHSA-57mf-wqwq-6g6x](https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-57mf-wqwq-6g6x) |
-| CVE | not assigned |
+| CVE | CVE-2026-132257 |
 | Severity | High (8.2) |
 | CVSS vector | `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N` |
 | CWE | CWE-321 (Use of Hard-coded Cryptographic Key), CWE-798 (Use of Hard-coded Credentials) |
