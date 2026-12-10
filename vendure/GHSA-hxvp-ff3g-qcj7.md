@@ -17,7 +17,7 @@
 
 | Package | Ecosystem | Vulnerable | Fixed in |
 |:--|:--|:--|:--|
-| `@vendure/core` | npm | < 3.7.5 | n/a |
+| `@vendure/core` | npm | < 3.8.1 | n/a |
 
 ## Details
 

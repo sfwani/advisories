@@ -2,7 +2,7 @@
 
 *Canonical version: <https://sfwani.github.io/advisories/ghsa-jc26-22qp-cgqj/>*
 
-**Supervisor workload API lacks cross-tenant authentication**
+**Missing authorization in the workload API allows interference with other deployments' runs**
 
 | | |
 |:--|:--|
@@ -17,44 +17,34 @@
 
 | Package | Ecosystem | Vulnerable | Fixed in |
 |:--|:--|:--|:--|
-| `trigger.dev` | npm | <= 4.6.0 | n/a |
+| `Trigger.dev Self-Hosted` | other | < 4.9.0 | n/a |
 
 ## Details
 
-## Summary
+### Impact
 
-The supervisor workload server accepts critical run-lifecycle requests without cryptographically authenticating the caller or verifying ownership of the targeted run. A workload with network access and knowledge of a valid run/snapshot pair can target runs belonging to another deployment.
+A high severity vulnerability was reported in the workload API used by deployed tasks. An attacker who could reach the workload API and knew another deployment's run ID could interfere with that run. Some requests could also disclose that run's environment variables or credentials.
 
-## Vulnerability Details
+For self-hosted users, you are only vulnerable if all of the following are true:
 
-**File:** `apps/supervisor/src/workloadServer/index.ts`
+- You run deployed tasks.
+- An untrusted workload or network client can reach the workload API.
+- Workload token enforcement is not configured as described below.
 
-The HTTP server created at lines 157-470 exposes these endpoints with NO authentication:
+### Patches
 
-- `POST /api/v1/workload-actions/runs/:runId/snapshots/:snapshotId/attempts/start` 
-- `POST /api/v1/workload-actions/runs/:runId/snapshots/:snapshotId/attempts/complete`
-- `POST /api/v1/workload-actions/runs/:runId/snapshots/:snapshotId/heartbeat`
-- `GET /api/v1/workload-actions/runs/:runId/snapshots/:snapshotId/suspend`
-- `GET /api/v1/workload-actions/runs/:runId/snapshots/:snapshotId/continue`
+- [Trigger.dev Cloud](https://cloud.trigger.dev): No action is required.
+- [Self-Hosted Trigger.dev](https://trigger.dev/docs/self-hosting/overview): Fixed in version 4.9.0, released on 2026-12-01. Workload authorization is off by default. After you upgrade, enable it:
+  - On the supervisor, set `WORKLOAD_TOKEN_SECRET` and `WORKLOAD_TOKEN_ENFORCEMENT=enforce`.
+  - On the webapp, set `WORKLOAD_CREATED_AT_GATE_ENABLED=1` and set `WORKLOAD_TOKEN_CUTOFF` to the time you enabled enforcement. Runs created after the cutoff are rejected unless the request carries a valid workload token.
 
-The supervisor forwards these requests upstream using its privileged worker credentials, creating a confused-deputy path. In particular, attempts/start can return resolved environment variables and a newly issued run JWT.
+### Workarounds
 
-The /workload Socket.IO namespace checks only for caller-supplied identity headers and allows callers to bind known run IDs without verifying that the run belongs to the claimed deployment.
+Make the workload API reachable only by your own task workloads. Do not run untrusted code on the same network as the workload API.
 
-## Steps to Reproduce
+### References
 
-```bash
-# Requires network access and a known current run/snapshot pair.
-curl -X POST \
-     http://supervisor:8020/api/v1/workload-actions/runs/run_XXXX/snapshots/snap_XXXX/attempts/start \
-     -H "Content-Type: application/json" \
-     -H "x-trigger-workload-runner-id: attacker" \
-     -d '{"isWarmStart":false}'
-```
-
-## Impact
-
-Targeted cross-deployment and potentially cross-tenant run manipulation. An attacker with network access and a valid run/snapshot pair may start or complete another run, interfere with its lifecycle, or obtain its resolved environment variables and run JWT. Run and snapshot IDs have high entropy, and the workload API does not provide a working enumeration primitive.
-
-## Resolution
-The managed service now authenticates workloads using signed deployment-scoped tokens and scopes sensitive worker actions to the verified environment. Requests targeting runs in another environment are rejected. The obsolete deployment-scoped dequeue proxy has also been removed.
+- https://github.com/triggerdotdev/trigger.dev/commit/6997aeb05e27d2db47f9eda01fdc8a17c81a1ae0
+- https://github.com/triggerdotdev/trigger.dev/commit/e7537b559cebd6f355e889ffe9f6bc58d677fd34
+- https://github.com/triggerdotdev/trigger.dev/commit/4ff36d103fe5b7e3ad6737ea893e2da20182bfa2
+- https://github.com/triggerdotdev/trigger.dev/commit/505e3ddf410fe2d90c76486e501dd627dd5a5e43

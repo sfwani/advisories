@@ -26,3 +26,15 @@ comet-ml/opik                 GHSA-5mc6-2qfj-59cg
 nocodb/nocodb                 GHSA-jcc2-3vff-7867
 dani-garcia/vaultwarden       GHSA-64mc-4p6f-r7x9
 nocodb/nocodb                 GHSA-jmgj-cq6g-6hr2
+gpustack/gpustack             GHSA-gjf9-3p3r-9h9c
+gpustack/gpustack             GHSA-33f6-vcmh-2xfm
+gpustack/gpustack             GHSA-9vwx-hfm8-g59g
+topoteretes/cognee            GHSA-f8ff-j5hq-jqc9
+gpustack/gpustack             GHSA-9jmg-hx5p-h592
+gpustack/gpustack             GHSA-7345-vjfr-2hcx
+labring/FastGPT               GHSA-x8j9-8fmf-r3p7
+gpustack/gpustack             GHSA-mp49-qvg2-jp9f
+gpustack/gpustack             GHSA-ff8q-w4m5-4h73
+ToolJet/ToolJet               GHSA-9w67-hfxr-j8x9
+nocodb/nocodb                 GHSA-5vw3-3mvq-x566
+ToolJet/ToolJet               GHSA-vx6g-wggx-mwwv

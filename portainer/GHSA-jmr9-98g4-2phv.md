@@ -36,9 +36,9 @@ This extends two earlier fixes that proved incomplete: CVE-2026-44849 (GHSA-5fxq
 
 ## Severity
 
-**Critical**
+**High**
 
-Exploitation requires no special timing or preconditions (attack complexity low) and only a low privilege level: any authenticated non-administrator holding container-, volume-, or service-create rights on an affected environment, which is default-enabled in Portainer CE. No administrator interaction is required; on the automatic-redeploy path the deployment is performed by Portainer's own scheduler or webhook handler with no further request from the attacker. The vulnerable-system impact is total — an attacker reads and writes the host filesystem of the managed Docker node from inside a container. Because Portainer is a control plane and that node typically runs the Docker daemon (and frequently the Portainer server itself), the subsequent-system impact is load-bearing: writing host cron or SSH primitives, or relaying the Docker socket, yields root code execution on the host and onward control of every workload, secret, and credential it manages.
+Exploitation requires no special timing or preconditions (attack complexity low) and only a low privilege level: any authenticated non-administrator holding container-, volume-, or service-create rights on an affected environment, which is default-enabled in Portainer CE. No administrator interaction is required; on the automatic-redeploy path the deployment is performed by Portainer's own scheduler or webhook handler with no further request from the attacker. The vulnerable-system impact is total — an attacker reads and writes the host filesystem of the managed Docker node from inside a container. Writing host cron or SSH primitives, or relaying the Docker socket, yields root code execution on that node and control of the workloads it runs. Impact on subsequent systems is not scored: Portainer's control covers the environment it manages, and what an attacker can reach from the host beyond that depends on the deployer's own host and network configuration.
 
 ## Affected Versions
 

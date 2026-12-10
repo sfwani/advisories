@@ -114,8 +114,18 @@ def short_package(name):
     return name
 
 
+# Maintainers rename the affected package after publication. Pin those to the
+# directory the advisory already lives in so its mirror URL stays stable.
+DIR_OVERRIDES = {
+    "autogpt-platform-beta": "autogpt-platform-backend",
+    "Trigger.dev Self-Hosted": "trigger.dev",
+}
+
+
 def dir_slug(name):
     """Filesystem safe directory name for a package. @budibase/server -> budibase."""
+    if name in DIR_OVERRIDES:
+        return DIR_OVERRIDES[name]
     if name.startswith("@"):
         return name[1:].split("/", 1)[0]
     return short_package(name).replace("/", "-")
@@ -147,6 +157,14 @@ SELF_ASSESSED = {
         "score": 8.1,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
     },
+    # ToolJet/ToolJet: published Medium with no CVSS score or vector. SSRF
+    # protection ships disabled, so an anonymous visitor to a public app can make
+    # the server fetch internal URLs. Submitted at 8.6; the maintainer's Medium
+    # band (4.0 to 6.9) wins, so this is the most severe reading inside it.
+    "GHSA-vx6g-wggx-mwwv": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+    },
 }
 
 # Short, readable labels for the CWEs in this work, kept in step with the same
@@ -172,6 +190,11 @@ CWE_LABELS = {
     "CWE-863": "Incorrect authorization",
     "CWE-653": "Improper isolation",
     "CWE-668": "Resource exposure",
+    "CWE-73": "External file path control",
+    "CWE-400": "Resource exhaustion",
+    "CWE-441": "Unintended proxy",
+    "CWE-522": "Credential exposure",
+    "CWE-613": "Session expiration",
     "CWE-918": "Server side request forgery",
     "CWE-1333": "Regex denial of service",
 }
