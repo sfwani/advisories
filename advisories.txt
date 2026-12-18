@@ -38,3 +38,10 @@ gpustack/gpustack             GHSA-ff8q-w4m5-4h73
 ToolJet/ToolJet               GHSA-9w67-hfxr-j8x9
 nocodb/nocodb                 GHSA-5vw3-3mvq-x566
 ToolJet/ToolJet               GHSA-vx6g-wggx-mwwv
+Agenta-AI/agenta              GHSA-8vcf-qp96-h3cw
+Agenta-AI/agenta              GHSA-m9g3-hhhh-g2q6
+Agenta-AI/agenta              GHSA-75mw-h354-ch76
+Agenta-AI/agenta              GHSA-2q47-86pq-2x4w
+sgl-project/sglang            GHSA-6c2x-4694-jcfw
+gpustack/gpustack             GHSA-6c24-hv2c-xgp4
+nocodb/nocodb                 GHSA-x3j3-372v-rxpp

@@ -190,6 +190,7 @@ CWE_LABELS = {
     "CWE-863": "Incorrect authorization",
     "CWE-653": "Improper isolation",
     "CWE-668": "Resource exposure",
+    "CWE-1188": "Insecure default",
     "CWE-73": "External file path control",
     "CWE-400": "Resource exhaustion",
     "CWE-441": "Unintended proxy",
