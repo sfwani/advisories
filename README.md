@@ -24,7 +24,12 @@ not listed, named, or hinted at until the maintainer publishes the advisory.
 | [GHSA-v3vj-mch3-x6c2](https://github.com/omnigent-ai/omnigent/security/advisories/GHSA-v3vj-mch3-x6c2) | `omnigent` | 8.8 High | Resource exposure (CWE-668) | [read](omnigent/GHSA-v3vj-mch3-x6c2.md) |
 | [GHSA-5mc6-2qfj-59cg](https://github.com/comet-ml/opik/security/advisories/GHSA-5mc6-2qfj-59cg) | `opik` | 8.8 High | Code injection (CWE-94) | [read](opik/GHSA-5mc6-2qfj-59cg.md) |
 | [CVE-2026-57516](https://github.com/advisories/GHSA-hhrp-gw25-jr43) | `ray` | 8.8 High | Code injection (CWE-94) | [read](ray/CVE-2026-57516.md) |
+| [GHSA-x8p8-gv9p-p4mw](https://github.com/skypilot-org/skypilot/security/advisories/GHSA-x8p8-gv9p-p4mw) | `skypilot` | 8.8 High | External configuration control (CWE-15) | [read](skypilot/GHSA-x8p8-gv9p-p4mw.md) |
+| [GHSA-v39p-35qf-mwm4](https://github.com/skypilot-org/skypilot/security/advisories/GHSA-v39p-35qf-mwm4) | `skypilot` | 8.8 High | Code injection (CWE-94) | [read](skypilot/GHSA-v39p-35qf-mwm4.md) |
+| [GHSA-jm7x-wgc3-gfv3](https://github.com/skypilot-org/skypilot/security/advisories/GHSA-jm7x-wgc3-gfv3) | `skypilot` | 8.8 High | Missing authorization (CWE-862) | [read](skypilot/GHSA-jm7x-wgc3-gfv3.md) |
+| [GHSA-pc25-mw6j-g6gg](https://github.com/skypilot-org/skypilot/security/advisories/GHSA-pc25-mw6j-g6gg) | `skypilot` | 8.8 High | Insecure direct object reference (CWE-639) | [read](skypilot/GHSA-pc25-mw6j-g6gg.md) |
 | [GHSA-jmr9-98g4-2phv](https://github.com/portainer/portainer/security/advisories/GHSA-jmr9-98g4-2phv) | `portainer` | 8.7 High | Access control (CWE-284) | [read](portainer/GHSA-jmr9-98g4-2phv.md) |
+| [GHSA-wvhh-j8v9-82p8](https://github.com/skypilot-org/skypilot/security/advisories/GHSA-wvhh-j8v9-82p8) | `skypilot` | 8.3 High | Insecure direct object reference (CWE-639) | [read](skypilot/GHSA-wvhh-j8v9-82p8.md) |
 | [CVE-2026-132257](https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-57mf-wqwq-6g6x) | `autogpt-platform-beta` | 8.2 High | Hard-coded crypto key (CWE-321) | [read](autogpt-platform-backend/CVE-2026-132257.md) |
 | [GHSA-qrjx-72xx-xhmh](https://github.com/ag2ai/ag2/security/advisories/GHSA-qrjx-72xx-xhmh) | `ag2` | 8.1 High | Path traversal (CWE-22) | [read](ag2/GHSA-qrjx-72xx-xhmh.md) |
 | [GHSA-75mw-h354-ch76](https://github.com/Agenta-AI/agenta/security/advisories/GHSA-75mw-h354-ch76) | `agenta` | 8.1 High | Authentication bypass (CWE-287) | [read](agenta/GHSA-75mw-h354-ch76.md) |
@@ -44,6 +49,7 @@ not listed, named, or hinted at until the maintainer publishes the advisory.
 | [GHSA-x8j9-8fmf-r3p7](https://github.com/labring/FastGPT/security/advisories/GHSA-x8j9-8fmf-r3p7) | `fastgpt` | 6.5 Medium | Resource exhaustion (CWE-400) | [read](fastgpt/GHSA-x8j9-8fmf-r3p7.md) |
 | [CVE-2026-53577](https://github.com/kestra-io/kestra/security/advisories/GHSA-r6v3-xxwj-9h42) | `kestra` | 6.5 Medium | Incorrect authorization (CWE-863) | [read](kestra/CVE-2026-53577.md) |
 | [GHSA-jcc2-3vff-7867](https://github.com/nocodb/nocodb/security/advisories/GHSA-jcc2-3vff-7867) | `nocodb` | 6.5 Medium | Credential exposure (CWE-522) | [read](nocodb/GHSA-jcc2-3vff-7867.md) |
+| [GHSA-gp9p-w5q7-vx83](https://github.com/skypilot-org/skypilot/security/advisories/GHSA-gp9p-w5q7-vx83) | `skypilot` | 6.5 Medium | Information disclosure (CWE-200) | [read](skypilot/GHSA-gp9p-w5q7-vx83.md) |
 | [GHSA-jvm6-86c5-f8j8](https://github.com/teableio/teable/security/advisories/GHSA-jvm6-86c5-f8j8) | `teable` | 6.5 Medium | Server side request forgery (CWE-918) | [read](teable/GHSA-jvm6-86c5-f8j8.md) |
 | [GHSA-vx6g-wggx-mwwv](https://github.com/ToolJet/ToolJet/security/advisories/GHSA-vx6g-wggx-mwwv) | `tooljet` | 6.5 Medium | Server side request forgery (CWE-918) | [read](tooljet/GHSA-vx6g-wggx-mwwv.md) |
 | [GHSA-mp49-qvg2-jp9f](https://github.com/gpustack/gpustack/security/advisories/GHSA-mp49-qvg2-jp9f) | `gpustack` | 6.4 Medium | Missing authorization (CWE-862) | [read](gpustack/GHSA-mp49-qvg2-jp9f.md) |
@@ -59,5 +65,9 @@ not listed, named, or hinted at until the maintainer publishes the advisory.
 | [GHSA-xf86-hfpm-92xr](https://github.com/directus/directus/security/advisories/GHSA-xf86-hfpm-92xr) | `directus` | 3.1 Low | Incorrect authorization (CWE-863) | [read](directus/GHSA-xf86-hfpm-92xr.md) |
 | [CVE-2026-59715](https://github.com/advisories/GHSA-gmfw-g93r-vg53) | `open-webui` | 3.1 Low | Missing authentication (CWE-306) | [read](open-webui/CVE-2026-59715.md) |
 | [GHSA-jmgj-cq6g-6hr2](https://github.com/nocodb/nocodb/security/advisories/GHSA-jmgj-cq6g-6hr2) | `nocodb` | 2.7 Low | Incorrect authorization (CWE-863) | [read](nocodb/GHSA-jmgj-cq6g-6hr2.md) |
+| [GHSA-phq3-cjxc-56h7](https://github.com/harbor-framework/harbor/security/advisories/GHSA-phq3-cjxc-56h7) | `harbor` | High | Symlink following (CWE-59) | [read](harbor/GHSA-phq3-cjxc-56h7.md) |
+| [GHSA-97w7-rfwc-w8vh](https://github.com/harbor-framework/harbor/security/advisories/GHSA-97w7-rfwc-w8vh) | `harbor` | High | Argument injection (CWE-88) | [read](harbor/GHSA-97w7-rfwc-w8vh.md) |
+| [GHSA-gqr9-vvw9-268m](https://github.com/harbor-framework/harbor/security/advisories/GHSA-gqr9-vvw9-268m) | `harbor` | High | Argument injection (CWE-88) | [read](harbor/GHSA-gqr9-vvw9-268m.md) |
+| [GHSA-7rwq-c36m-x379](https://github.com/harbor-framework/harbor/security/advisories/GHSA-7rwq-c36m-x379) | `harbor` | Medium | Missing authentication (CWE-306) | [read](harbor/GHSA-7rwq-c36m-x379.md) |
 
 Reported by [@sfwani](https://github.com/sfwani). Rebuilt with `python scripts/build.py`.

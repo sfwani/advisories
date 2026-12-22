@@ -45,3 +45,13 @@ Agenta-AI/agenta              GHSA-2q47-86pq-2x4w
 sgl-project/sglang            GHSA-6c2x-4694-jcfw
 gpustack/gpustack             GHSA-6c24-hv2c-xgp4
 nocodb/nocodb                 GHSA-x3j3-372v-rxpp
+skypilot-org/skypilot      GHSA-x8p8-gv9p-p4mw
+skypilot-org/skypilot      GHSA-v39p-35qf-mwm4
+skypilot-org/skypilot      GHSA-jm7x-wgc3-gfv3
+skypilot-org/skypilot      GHSA-pc25-mw6j-g6gg
+skypilot-org/skypilot      GHSA-wvhh-j8v9-82p8
+skypilot-org/skypilot      GHSA-gp9p-w5q7-vx83
+harbor-framework/harbor    GHSA-phq3-cjxc-56h7
+harbor-framework/harbor    GHSA-97w7-rfwc-w8vh
+harbor-framework/harbor    GHSA-gqr9-vvw9-268m
+harbor-framework/harbor    GHSA-7rwq-c36m-x379
